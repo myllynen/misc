@@ -8,7 +8,7 @@
     - name: Refresh Red Hat token
       no_log: true
       vars:
-        refresh_token: "{{ lookup('env', 'GENERIC_API_TOKEN')
+        refresh_token: "{{ generic_api_token
                            | default(aap_redhat_hub_token, true)
                            | default(token, true) }}"
       ansible.builtin.uri:
